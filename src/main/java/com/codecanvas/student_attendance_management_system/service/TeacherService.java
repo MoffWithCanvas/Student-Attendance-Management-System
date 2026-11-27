@@ -26,11 +26,20 @@ public class TeacherService {
 
     @Transactional
     public TeacherResponse registerTeacher(RegisterTeacherRequest request){
-        User user = userService.createUser(request.user(), Role.TEACHER);
+        //check if teacher already exists
+        String registrationNum = request.registrationNumber();
+        if (teacherRepository.existByRegistrationNumber(registrationNum)){
+            throw new IllegalStateException("Teacher already exists");
+        }
 
+        User user = userService.createUser(request.user(), Role.TEACHER);
         Subject subject = subjectRepository.findById(request.subjectId())
                 .orElseThrow(() -> new EntityNotFoundException("Subject not found"));
-        Teacher teacher = Teacher.createTeacher(user, request.department(), subject);
+        Teacher teacher = Teacher.createTeacher(
+                user,
+                request.department(),
+                registrationNum,
+                subject);
 
         return TeacherResponse.from(teacherRepository.save(teacher));
     }
