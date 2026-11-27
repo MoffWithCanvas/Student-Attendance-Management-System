@@ -12,9 +12,15 @@ public record RegisterTeacherRequest(
 
         @NotBlank(message = "Department is required")
         @Size(max = 100)
+        @Valid
         String department,
 
+        @NotBlank(message = "Registration number is required")
+        @Valid
+        String registrationNumber,
+
         @NotNull(message = "subject is required")
+        @Valid
         Long subjectId
 ) {
 }
