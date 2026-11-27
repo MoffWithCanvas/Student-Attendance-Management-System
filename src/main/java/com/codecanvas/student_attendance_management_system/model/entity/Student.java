@@ -4,9 +4,11 @@ import jakarta.persistence.*;
 import org.hibernate.proxy.HibernateProxy;
 
 import java.time.LocalDate;
+import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 
 @Entity
 @Table(name = "students")
@@ -23,15 +25,21 @@ public class Student{
     @Column(nullable = false)
     private LocalDate enrollmentDate;
 
+    @Column(unique = true, nullable = false)
+    private String enrollmentNumber;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "school_class_id", nullable = false)
     private SchoolClass schoolClass;
 
     protected Student() {
     }
-    public Student(User user, LocalDate enrollmentDate, SchoolClass schoolClass) {
+
+    private Student(User user, LocalDate enrollmentDate, String enrollmentNumber, SchoolClass schoolClass) {
         this.user = user;
         this.enrollmentDate = enrollmentDate;
+        // Automatically assigns the generated number when Student is created
+        this.enrollmentNumber = generateEnrollmentNumber();
         this.schoolClass = schoolClass;
     }
 
@@ -44,8 +52,34 @@ public class Student{
     public LocalDate getEnrollmentDate() {
         return enrollmentDate;
     }
+    public String getEnrollmentNumber() {
+        return enrollmentNumber;
+    }
     public SchoolClass getSchoolClass() {
         return schoolClass;
+    }
+
+    public static String generateEnrollmentNumber(){
+        int currentYear = Year.now().getValue();
+        Random random = new Random();
+
+        //generate a 5 digit random number
+        int randomSuffix = 10_000 + random.nextInt(90_000);
+        return currentYear + "_" + randomSuffix;
+    }
+
+    public static Student createStudent(User user, LocalDate enrollmentDate, String enrollmentNumber, SchoolClass schoolClass){
+        //Validation checks for data entry
+        if (user == null){
+            throw new IllegalArgumentException("user details required");
+        }
+        if (user.getRole() != Role.STUDENT){
+            throw new IllegalArgumentException("User must have STUDENT role");
+        }
+        if (schoolClass == null){
+            throw new IllegalArgumentException("School class required");
+        }
+        return new Student(user, enrollmentDate, enrollmentNumber,schoolClass);
     }
 
     @Override
