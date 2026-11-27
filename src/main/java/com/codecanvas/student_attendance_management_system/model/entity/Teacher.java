@@ -3,7 +3,10 @@ package com.codecanvas.student_attendance_management_system.model.entity;
 import com.codecanvas.student_attendance_management_system.model.dto.UserDetailsResponse;
 import jakarta.persistence.*;
 import org.hibernate.proxy.HibernateProxy;
+
+import java.time.Year;
 import java.util.Objects;
+import java.util.Random;
 
 @Entity
 @Table(name = "teachers")
@@ -20,6 +23,9 @@ public class Teacher {
     @Column(nullable = false)
     private String department;
 
+    @Column(unique = true, nullable = false)
+    private String registrationNumber;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "subject_id", nullable = false)
     private Subject subject;
@@ -28,16 +34,17 @@ public class Teacher {
     protected Teacher() {
     }
 
-    public Teacher(User user, String department) {
+    public Teacher(User user, String department, String registrationNumber) {
         this.user = user;
         this.department = department;
+        this.registrationNumber = generateRegistrationNumber();
     }
     /*
     OPTIONAL OVERLOADED CONSTRUCTOR
     A teacher always needs a subject upon creation
      */
-    private Teacher(User user, String department, Subject subject) {
-        this(user, department);
+    private Teacher(User user, String department, String registrationNumber, Subject subject) {
+        this(user, department, registrationNumber);
         this.subject = subject;
     }
 
@@ -50,12 +57,24 @@ public class Teacher {
     public String getDepartment() {
         return department;
     }
+    public String getRegistrationNumber() {
+        return registrationNumber;
+    }
     public Subject getSubject() {
         return subject;
     }
 
+    public static String generateRegistrationNumber(){
+        int currentYear = Year.now().getValue();
+        Random random = new Random();
+
+        //generate a 5 digit random number
+        int randomSuffix = 10_000 + random.nextInt(90_000);
+        return currentYear + "_" + randomSuffix;
+    }
+
     //static factory method to create a teacher
-    public static Teacher createTeacher(User user, String department, Subject subject){
+    public static Teacher createTeacher(User user, String department, String registrationNumber, Subject subject){
         String cleanDepartment = Validation.requireNonBlank(department, "Department");
         if (user == null){
             throw new IllegalArgumentException("User details required");
@@ -67,8 +86,7 @@ public class Teacher {
         if (subject == null){
             throw new IllegalArgumentException("Subject required");
         }
-
-        return new Teacher(user, cleanDepartment, subject);
+        return new Teacher(user, cleanDepartment, registrationNumber, subject);
     }
 
     //EQUALS AND HASHCODE IMPLEMENTATION
