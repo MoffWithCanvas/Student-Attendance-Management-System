@@ -9,4 +9,6 @@ import java.util.Optional;
 @Repository
 public interface SubjectRepository extends JpaRepository<Subject, Long> {
     boolean existsBySubjectCode(String subjectCode);
+
+    Optional<Subject> findById(Long id);
 }
