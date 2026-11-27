@@ -2,7 +2,6 @@ package com.codecanvas.student_attendance_management_system.service;
 
 import com.codecanvas.student_attendance_management_system.model.dto.RegisterTeacherRequest;
 import com.codecanvas.student_attendance_management_system.model.dto.TeacherResponse;
-import com.codecanvas.student_attendance_management_system.model.dto.UserDetailsResponse;
 import com.codecanvas.student_attendance_management_system.model.entity.Role;
 import com.codecanvas.student_attendance_management_system.model.entity.Subject;
 import com.codecanvas.student_attendance_management_system.model.entity.Teacher;
