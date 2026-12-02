@@ -25,11 +25,11 @@ public class ClassSubject {
     private Boolean wholeClassRequired;
 
     //MANDATORY DEFAULT CONSTRUCTOR
-    public ClassSubject() {
+    protected ClassSubject() {
     }
 
     //THE SOLE BUSINESS CONSTRUCTOR
-    public ClassSubject(SchoolClass schoolClass, Subject subject, Boolean wholeClassRequired) {
+    private ClassSubject(SchoolClass schoolClass, Subject subject, Boolean wholeClassRequired) {
         this.schoolClass = schoolClass;
         this.subject = subject;
         this.wholeClassRequired = wholeClassRequired;
@@ -47,6 +47,17 @@ public class ClassSubject {
     }
     public Boolean getWholeClassRequired() {
         return wholeClassRequired;
+    }
+
+    public static ClassSubject createClassSubject(SchoolClass schoolClass, Subject subject, Boolean wholeClassRequired){
+        if (schoolClass == null){
+            throw new IllegalArgumentException("School class required");
+        }
+        if (subject == null){
+            throw new IllegalArgumentException("Subject is required");
+        }
+        return new ClassSubject(schoolClass, subject, wholeClassRequired);
+
     }
 
     @Override
