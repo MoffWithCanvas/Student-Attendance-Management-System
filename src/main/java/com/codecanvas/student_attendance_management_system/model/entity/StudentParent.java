@@ -29,10 +29,10 @@ public class StudentParent {
     protected StudentParent() {
     }
 
-    public StudentParent(Student student, Parent parent, Relation relation) {
-        this.student = student;
-        this.parent = parent;
-        this.relation = relation;
+    private StudentParent(Student student, Parent parent, Relation relation) {
+        this.student = Objects.requireNonNull(student, "Student cannot be null");
+        this.parent = Objects.requireNonNull(parent, "Parent cannot be null");
+        this.relation = Objects.requireNonNull(relation,"Relation cannot be null");
     }
 
     public Long getId() {
@@ -46,6 +46,11 @@ public class StudentParent {
     }
     public Relation getRelation() {
         return relation;
+    }
+
+    //Entity factory method
+    public static StudentParent createStudentParent(Student student, Parent parent, Relation relation){
+        return new StudentParent(student, parent, relation);
     }
 
     @Override
