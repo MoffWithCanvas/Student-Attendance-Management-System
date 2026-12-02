@@ -4,5 +4,6 @@ public enum Relation {
     MOTHER,
     FATHER,
     SISTER,
-    BROTHER
+    BROTHER,
+    OTHER
 }
