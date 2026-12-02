@@ -7,5 +7,4 @@ import java.util.Optional;
 
 public interface SchoolClassRepository extends JpaRepository<SchoolClass, Long> {
     boolean existsByClassNameAndAcademicYear(String ClassName, String academicYear);
-    Optional<SchoolClass> findById(Long id);
 }
