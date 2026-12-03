@@ -29,20 +29,13 @@ public class StudentSubject {
     @Column(name = "enrollment_date", nullable = false)
     private LocalDate enrollmentDate;
 
-    //create a DateTimeFormatter object with a specified pattern
-    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/mm/yyyy");
-
-    public String getFormattedDate(){
-        return this.enrollmentDate.format(formatter);
-    }
-
     protected StudentSubject() {
     }
 
-    public StudentSubject(Student student, ClassSubject classSubject, LocalDate enrollmentDate) {
+    private StudentSubject(Student student, ClassSubject classSubject, LocalDate enrollmentDate) {
         this.student = Objects.requireNonNull(student, "Student cannot be empty");
         this.classSubject = Objects.requireNonNull(classSubject,"Class subject cannot be empty");
-        this.enrollmentDate = Objects.requireNonNull(enrollmentDate,"Enrollment date cannot be empty");
+        this.enrollmentDate = enrollmentDate;
     }
 
     public Long getId() {
@@ -56,6 +49,16 @@ public class StudentSubject {
     }
     public LocalDate getEnrollmentDate() {
         return enrollmentDate;
+    }
+
+    //static factory method for creating a StudentSubject
+    public static StudentSubject createStudentSubject(Student student, ClassSubject classSubject,
+                                                      LocalDate enrollmentDate){
+        Objects.requireNonNull(enrollmentDate,"Date cannot be empty");
+        if (enrollmentDate.isAfter(LocalDate.now())){
+            throw new IllegalArgumentException("Date must not be in the future");
+        }
+        return new StudentSubject(student, classSubject, enrollmentDate);
     }
 
     @Override
