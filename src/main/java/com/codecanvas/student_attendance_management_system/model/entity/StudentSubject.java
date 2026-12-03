@@ -3,7 +3,10 @@ package com.codecanvas.student_attendance_management_system.model.entity;
 import jakarta.persistence.*;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.text.DateFormat;
+import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 @Entity
@@ -26,13 +29,20 @@ public class StudentSubject {
     @Column(name = "enrollment_date", nullable = false)
     private LocalDate enrollmentDate;
 
+    //create a DateTimeFormatter object with a specified pattern
+    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/mm/yyyy");
+
+    public String getFormattedDate(){
+        return this.enrollmentDate.format(formatter);
+    }
+
     protected StudentSubject() {
     }
 
     public StudentSubject(Student student, ClassSubject classSubject, LocalDate enrollmentDate) {
-        this.student = student;
-        this.classSubject = classSubject;
-        this.enrollmentDate = enrollmentDate;
+        this.student = Objects.requireNonNull(student, "Student cannot be empty");
+        this.classSubject = Objects.requireNonNull(classSubject,"Class subject cannot be empty");
+        this.enrollmentDate = Objects.requireNonNull(enrollmentDate,"Enrollment date cannot be empty");
     }
 
     public Long getId() {
