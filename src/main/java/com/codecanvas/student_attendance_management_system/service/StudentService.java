@@ -17,11 +17,13 @@ public class StudentService {
     private final StudentRepository studentRepository;
     private final UserService userService;
     private final SchoolClassRepository schoolClassRepository;
+    private final StudentSubjectService studentSubjectService;
 
-    public StudentService(StudentRepository studentRepository, UserService userService, SchoolClassRepository schoolClassRepository) {
+    public StudentService(StudentRepository studentRepository, UserService userService, SchoolClassRepository schoolClassRepository, StudentSubjectService studentSubjectService) {
         this.studentRepository = studentRepository;
         this.userService = userService;
         this.schoolClassRepository = schoolClassRepository;
+        this.studentSubjectService = studentSubjectService;
     }
 
     @Transactional
@@ -41,7 +43,9 @@ public class StudentService {
                 enrollmentNum,
                 sc
         );
-        return StudentResponse.from(studentRepository.save(student));
+        Student saved = studentRepository.save(student);
+        studentSubjectService.assignCompulsorySubject(saved);
+        return StudentResponse.from(saved);
     }
 
 }
