@@ -45,7 +45,7 @@ public class ClassSubject {
     public Subject getSubject() {
         return subject;
     }
-    public Boolean getWholeClassRequired() {
+    public Boolean isWholeClassRequired() {
         return wholeClassRequired;
     }
 
