@@ -15,9 +15,9 @@ public record ClassSubjectResponse(
         Subject subject = classSubject.getSubject();
         return new ClassSubjectResponse(
                 classSubject.getId(),
-                sc == null ? null: new SchoolClassSummary(sc.getId(), sc.getClassName(), sc.getAcademicYear()),
-                subject == null ? null: new SubjectSummary(subject.getId(), subject.getSubjectCode(), subject.getSubjectName()),
-                classSubject.getWholeClassRequired()
+                new SchoolClassSummary(sc.getId(), sc.getClassName(), sc.getAcademicYear()),
+                new SubjectSummary(subject.getId(), subject.getSubjectCode(), subject.getSubjectName()),
+                classSubject.isWholeClassRequired()
         );
     }
 }
